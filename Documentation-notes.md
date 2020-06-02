@@ -1,5 +1,3 @@
-# Documentation notes
-
 ## How to preview the docs locally
 
 The ``docs`` folder contains the documentation associated with the python-driver.
