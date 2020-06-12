@@ -20,7 +20,7 @@ python3 -m virtualenv venv
 source venv/bin/activate
 ```
 
-### Previewing the docs
+### Previewing the latest docs
 
 ```
 cd docs
@@ -28,6 +28,17 @@ make preview
 ```
 
 **NOTE:** The "make preview" script might request you to install some extra dependencies manually. For example, for Ubuntu the script will require ``sudo apt-get install libev4 libev-dev build-essential python-dev``.The installation of these requirements has been kept detached from the main setup script because they depend on the OS chosen.
+
+### Preview multiple versions
+
+Build docs for all the versions.
+
+```
+sphinx-multiversion docs/ docs/_build/dirhtml/
+```
+ 
+Then, open ``docs/_build/dirhtml/<version>/index.html`` with your preferred browser.
+
 
 ## How to configure GitHub Pages
 
