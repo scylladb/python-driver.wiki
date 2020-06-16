@@ -1,3 +1,18 @@
+**Table of Contents**
+
+- [How to preview the docs locally](#how-to-preview-the-docs-locally)
+  * [Requirements](#requirements)
+  * [Activating a virtual environment](#activating-a-virtual-environment)
+  * [Previewing the latest docs](#previewing-the-latest-docs)
+  * [Preview multiple versions](#preview-multiple-versions)
+- [How to configure GitHub Pages](#how-to-configure-github-pages)
+  * [Requirements](#requirements-1)
+  * [Enabling GitHub Pages deployment](#enabling-github-pages-deployment)
+  * [Disabling GitHub Pages](#disabling-github-pages)
+  * [Setting up a custom domain](#setting-up-a-custom-domain)
+- [Adding multi version to a new driver](#adding-multi-version-to-a-new-driver)
+  * [Build process](#build-process)
+
 ## How to preview the docs locally
 
 The ``docs`` folder contains the documentation associated with the python-driver.
@@ -70,3 +85,24 @@ Follow the next steps to set up a custom domain:
 2. Add the desired domain name. My recommendation would be to go with ``python-driver.scylladb.com``.
 3. In your domain DNS configuration, create a new CNAME record that points ``python-driver.scylladb.com`` to ``scylladb.github.io``.
 4. Once the DNS changes propagate (<24 h), you should be able to access the docs from [python-driver.scylladb.com](https://python-driver.scylladb.com).
+
+## Adding multi version to a new driver
+
+The python-driver uses the open-source extension [sphinx-multiversion](https://holzhaus.github.io/sphinx-multiversion/master/index.html) combined with [GitHub Actions](https://github.com/scylladb/python-driver/blob/master/.github/workflows/pages.yml) to generate docs for multiple versions. The extension requires sphinx >= 2.1.
+
+The theme ``sphinx-scylladb-theme``, which is a dependency of the project, defines how the dropdown is shown when the theme supports multiversion is styled, sharing the same UI between all the ScyllaDB documentation projects.
+
+To add multi version to a Sphinx project, follow the next instructions:
+
+1. Add ``sphinx-multiversion`` and ``sphinx-scylladb-theme`` as a requirement to poetry or requirements.txt file. [Example](https://github.com/scylladb/python-driver/blob/48da9720480a0ad544eeac10d5e29a5279b86115/docs/docs-requirements.txt)
+2. List ``sphinx-multiversion`` and ``sphinx-scylladb-theme``as an extension in``conf.py``. [Example](https://github.com/scylladb/python-driver/blob/48da9720480a0ad544eeac10d5e29a5279b86115/docs/conf.py#L29)
+3. Configure the extension in ``conf.py``. [Example](https://github.com/scylladb/python-driver/blob/48da9720480a0ad544eeac10d5e29a5279b86115/docs/conf.py#L230-L240). To know more about each configurable parameter, refer to [sphinx-multiversion](https://holzhaus.github.io/sphinx-multiversion/master/configuration.html) documentation.  
+4. Adapt the GitHub Actions script to call the command to execute ``sphinx-multiversion docs/ docs/_build/dirhtml/`` every time there is a new commit. [Example](https://github.com/scylladb/python-driver/actions)
+
+### Build process
+
+Every time the ``master`` branch receives new commits, the pipeline rebuilds and publishes the docs to GitHub Pages every version tagged that matches the regular expression ``r'^\d+\.\d+\.\d+$'`` (e.g. 1.0.0).
+
+Moreover, the script also builds the contents of the latest master branch, so that the users can review what is going to be introduced in the subsequent release.
+
+With ±50 tags, the build pipeline takes around 7 minutes to process.
