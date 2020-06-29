@@ -52,6 +52,7 @@ sphinx-multiversion docs/ docs/_build/dirhtml/
  
 Then, open ``docs/_build/dirhtml/<version>/index.html`` with your preferred browser.
 
+**NOTE:** If you only can see docs generated for the master branch, try to run ``git fetch --tags`` to download the latest tags from remote.
 
 ## How to configure GitHub Pages
 
