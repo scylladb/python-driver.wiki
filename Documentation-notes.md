@@ -47,7 +47,8 @@ make preview
 Build docs for all the versions.
 
 ```
-sphinx-multiversion docs/ docs/_build/dirhtml/
+cd docs
+make multiversion
 ```
  
 Then, open ``docs/_build/dirhtml/<version>/index.html`` with your preferred browser.
